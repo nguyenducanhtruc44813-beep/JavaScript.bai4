@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiệu chỉnh theo sự kiện chuột</title>
+</head>
+<body>
+    <div id="noidung" onmouseover="doiChu()" onmouseout="traChu()">
+        Hover Me
+    </div>
+
+    <br>
+
+    <img id="hinh" src="hinh.jpg" alt="Hình minh họa" width="200"
+         onmouseover="phongTo()" onmouseout="thuNho()">
+
+    <br><br>
+
+    <button onclick="hienNgayGio()">Xem ngày giờ</button>
+    <p id="ngaygio"></p>
+
+    <input type="text" id="vanban">
+    <button onclick="inHoa()">In hoa</button>
+
+    <script>
+        function doiChu() {
+            document.getElementById("noidung").innerHTML = "Mouse Event";
+        }
+
+        function traChu() {
+            document.getElementById("noidung").innerHTML = "Hover Me";
+        }
+
+        function phongTo() {
+            document.getElementById("hinh").style.width = "220px";
+        }
+
+        function thuNho() {
+            document.getElementById("hinh").style.width = "200px";
+        }
+
+        function hienNgayGio() {
+            document.getElementById("ngaygio").innerHTML = new Date();
+        }
+
+        function inHoa() {
+            let chu = document.getElementById("vanban").value;
+            document.getElementById("vanban").value = chu.toUpperCase();
+        }
+    </script>
+</body>
+</html>
